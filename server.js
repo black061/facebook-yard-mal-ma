@@ -27,8 +27,9 @@ app.use(helmet({ contentSecurityPolicy:false }));
 app.use(express.json({limit:'20kb'}));
 app.use(express.static('public'));
 app.get('/yonetim',(req,res)=>res.sendFile(new URL('./public/admin.html',import.meta.url).pathname));
+const PgSessionStore = (await import('connect-pg-simple')).default(session);
 const sessionMiddleware = session({
-  store: new (await import('connect-pg-simple')).default({ pool, tableName:'session', createTableIfMissing:true }),
+  store: new PgSessionStore({ pool, tableName:'session', createTableIfMissing:true }),
   secret:process.env.SESSION_SECRET, resave:false, saveUninitialized:false,
   cookie:{ httpOnly:true, sameSite:'lax', secure:process.env.NODE_ENV==='production', maxAge:7*24*60*60*1000 }
 });
