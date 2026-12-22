@@ -68,3 +68,18 @@ Daily limits are independent: each member has `link_limit`, and each source IP h
 - Yönetim paneli ana siteden ayrıldı: giriş yapmış yetkililer `/yonetim` adresinden erişir.
 - Yönetim paneli ayrı `/yonetim` adresinde açılır; yetki kontrolü sunucu tarafında yapılır.
 - Paket mağazası, paket siparişleri ve ödeme akışları bu sürümde bulunmaz.
+
+
+## Render Blueprint ile yayınlama (NEXORA)
+
+Bu depoda `render.yaml` hem Node.js web servisini hem PostgreSQL veritabanını tanımlar.
+GitHub deposunun ana dizininde `render.yaml`, `package.json`, `server.js`, `schema.sql` ve `public/` klasörü bulunmalıdır; bunları başka bir alt klasörün içinde bırakmayın.
+
+1. GitHub'a bu ZIP'in içindeki dosyaları/klasörleri depo ana dizinine yükleyin.
+2. Render Dashboard → **New** → **Blueprint** seçin ve bu GitHub deposunu bağlayın.
+3. Render'ın oluşturacağı `nexora-community` web servisi ve `nexora-db` veritabanını inceleyin. Deploy öncesinde Render ekranda planların ücretini gösterir; onaylamadan ücretli kaynak oluşturulmaz.
+4. Blueprint'i deploy edin. Web servisi hazır olduğunda `onrender.com` adresini açın.
+5. Web servisi → **Environment** bölümünde Gmail değişkenlerini ekleyin: `APP_URL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`. `APP_URL` Render'ın verdiği tam HTTPS adresi olmalı.
+6. Gmail'de 2 adımlı doğrulamayı açıp 16 karakterli Uygulama Şifresi oluşturun. Normal Gmail şifrenizi kullanmayın. Değişkenleri kaydedip servisi yeniden deploy edin.
+
+Not: Bu yapılandırma ücretli web ve veritabanı planı kullanır; kalıcı kullanım ve SMTP ile e-posta göndermek için seçilmiştir. Render'ın ücretsiz web servisleri SMTP portu 587 üzerinden e-posta gönderemez; ücretsiz PostgreSQL de 30 gün sonra sona erer. Render'da ücret onayı vermeden önce plan tutarlarını kontrol edin.
