@@ -1,1 +1,19 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b16"><title>NEXORA — Connect. Share. Grow.</title><link rel="stylesheet" href="/style.css"></head>
+<body><div class="app">
+<header class="top"><a class="brand" href="#"><span class="mark">N</span><span>NEXORA<small>CONNECT · SHARE · GROW</small></span></a><div class="topright"><a id="adminlink" class="admin-link hidden" href="/yonetim">Yönetim paneli <span>↗</span></a><span id="who" class="muted">Misafir</span><button id="logout" class="ghost hidden">Çıkış</button></div></header>
+<main>
+<section id="auth" class="auth card"><div class="eyebrow">DİJİTAL TOPLULUĞUN</div><h1>Birlikte keşfet.<br><em>Birlikte büyü.</em></h1><p class="muted">Topluluk odaları, içerik paylaşımı ve güvenli etkileşim tek yerde.</p><div class="tabs"><button class="tab active" data-tab="login">Giriş yap</button><button class="tab" data-tab="register">Hesap oluştur</button></div><form id="authform"><label id="userlabel" class="hidden">Kullanıcı adı<input name="username" minlength="3" maxlength="24"></label><label>E-posta<input name="email" type="email" required autocomplete="email"></label><label>Şifre<input name="password" type="password" required minlength="10" autocomplete="current-password"></label><button class="primary wide" id="authsubmit">Giriş yap <span>→</span></button></form><div class="auth-help"><button type="button" class="text-button" id="forgotBtn">Şifremi unuttum</button><button type="button" class="text-button" id="resendBtn">Doğrulama e-postasını tekrar gönder</button></div><p id="authmsg" class="notice"></p></section>
+<section id="workspace" class="hidden">
+<div class="welcome"><div><div class="eyebrow">NEXORA TOPLULUĞU</div><h1>Merhaba, <span id="username">üye</span>.</h1><p class="muted">Bugün topluluğa ne katacaksın?</p></div><div class="status"><i></i> Sistem aktif</div></div>
+<nav class="quicknav"><a href="#sohbet">Sohbet odaları</a><a href="#paylas">Link paylaş</a><a href="#kesfet">Keşfet</a></nav>
+<div class="layout"><aside class="sidebar card"><div class="sidehead">ÇALIŞMA ALANI <button id="newroom" class="mini">+</button></div><div id="rooms"></div><div class="sidefoot">Güvenli topluluk deneyimi</div></aside>
+<div class="content">
 
+<section class="card chat" id="sohbet"><div class="chathead"><div><div class="eyebrow">SOHBET ODASI</div><h2 id="roomtitle">Genel Sohbet</h2></div><span class="live">● CANLI</span></div><div id="messages" class="messages"></div><form id="messageform" class="composer"><input name="body" maxlength="2000" placeholder="Mesajını yaz..." autocomplete="off"><button class="send">↑</button></form></section>
+<section class="card share" id="paylas"><div><div class="eyebrow">LINK PAYLAŞIMI</div><h2>Toplulukla paylaş</h2><p class="muted small">Günlük hesap ve IP paylaşım limitleri uygulanır.</p></div><form id="linkform" class="linkform"><input name="url" type="url" placeholder="https://..." required><button class="primary">Bağlantı paylaş</button></form><div id="linkmsg" class="notice"></div></section>
+<section class="card feed" id="kesfet"><div class="feedhead"><div><div class="eyebrow">KEŞFET</div><h2>Son paylaşımlar</h2></div><span class="muted small">Topluluktan</span></div><div id="links"></div></section>
+</div></div></div></section>
+</main><footer>© 2026 NEXORA <span>Birlikte büyüyen topluluk.</span></footer></div>
+<dialog id="modal"><div class="modalbox"><button type="button" class="close" id="modalclose">×</button><div id="modalbody"></div></div></dialog>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script></body></html>
